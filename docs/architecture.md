@@ -13,7 +13,7 @@
 | --- | --- |
 | `Models/HeatExchangeInput.cs` | Параметры варианта 3 и правила проверки |
 | `Services/HeatExchangeCalculator.cs` | Аналитическое решение и тепловой баланс |
-| `Services/CalculationRepository.cs` | Постоянное файловое хранилище |
+| `Services/CalculationRepository.cs` | Чтение и запись расчётов по OwnerId в SQLite |
 | `Controllers/CalculatorController.cs` | Расчёт, сохранение, загрузка, удаление и CSV |
 | `Infrastructure/FlexibleDoubleBinder.cs` | Разбор десятичной точки и запятой |
 | `Views/Calculator/Index.cshtml` | Форма и результаты |
@@ -43,4 +43,10 @@
 | `GET /calculations/<GUID>/csv` | CSV сохранённого расчёта |
 
 Все изменяющие POST-запросы защищены `AutoValidateAntiforgeryToken`.
-Имена выводятся средствами Razor с HTML-кодированием; файловые имена формируются из GUID.
+Имена выводятся средствами Razor с HTML-кодированием; доступ по идентификатору проверяется на сервере.
+
+## Учетные записи и БД
+
+GET и POST /account/register и /account/login отвечают за регистрацию и вход. POST /account/logout завершает сеанс. ASP.NET Core Identity хранит хеш пароля в AspNetUsers. После пяти неверных попыток вход блокируется на пять минут. После остановки сервера сессия становится недействительна.
+
+HeatDb создаёт базу через EnsureCreated. AspNetUsers.Id → Calculations.OwnerId → записи владельца. Calculations.Id → TemperaturePoints.CalculationId. Первичный ключ точки состоит из CalculationId и Position. Исходные параметры находятся в полях Input_*, итоговые показатели записываются в Summary как JSON. Удаление варианта автоматически удаляет его точки. При чтении списка загружаются только сводные показатели. Для графиков и CSV извлекается упорядоченная последовательность точек.
