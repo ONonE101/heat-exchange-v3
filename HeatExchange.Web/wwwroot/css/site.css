@@ -11,3 +11,21 @@
 @media(max-width:600px){.site-header{height:auto;min-height:74px;flex-wrap:wrap;padding:16px 18px 0;gap:10px}.brand{font-size:20px}.variant-badge{margin-left:2px}.site-header nav{width:100%;height:42px;gap:23px}.site-header nav a{font-size:12px}.page-shell{padding:24px 14px 35px}h1{font-size:27px}.page-intro>p:last-child{font-size:13px}.fields-grid{grid-template-columns:1fr 1fr}.field label{min-height:34px}.input-panel{padding:19px 16px}.save-area{display:block}.secondary-actions{margin-top:11px}.metrics{gap:7px}.metric{padding:12px 8px}.metric>span{font-size:10px}.metric strong{font-size:20px;letter-spacing:-.4px}.metric strong small{font-size:10px}.chart-panel{padding:15px 6px 7px}.chart-heading{margin-left:9px}.chart-heading h3{font-size:12px}.results-title h2{font-size:16px}.results-title .subtle{font-size:10px}.chart-legend{font-size:9px}.table-panel{padding:15px 10px 0}.table-panel .subtle{font-size:10px}.table-scroll th,.table-scroll td{padding:10px}.model-details dl{grid-template-columns:1fr}.saved-table{padding:0}.row-actions{gap:10px}.site-footer{padding:20px 16px;display:block;line-height:1.8}.site-footer span{display:block}.saved-toolbar{gap:10px}}
 .input-panel,.results-area,.input-form fieldset,.fields-grid,.field{min-width:0}
 @media print{.site-header,.input-panel,.site-footer,.row-actions,.saved-toolbar{display:none}.page-shell{padding:0;max-width:none}.calculator-layout{display:block}.chart-panel,.metrics,.table-panel{break-inside:avoid}.table-scroll{max-height:none;overflow:visible}.model-details{display:none}.page-intro{margin-bottom:15px}.chart-panel{width:100%}.notice{display:none}}
+.account{max-width:455px;margin:4vh auto;padding:32px;box-shadow:0 6px 24px #18374708}
+.account h1{font-size:27px}
+.account p:not(.eyebrow),.account small{color:var(--muted);font-size:14px;line-height:1.55}
+.account p:last-child{text-align:center;margin:20px 0 0}
+.account form{margin-top:24px}
+.account label,.account small{display:block}
+.account label{font-size:14px;font-weight:600;margin:16px 0 7px}
+.account input{border:1px solid #cbd5d9;border-radius:6px;padding:11px;width:100%;color:var(--ink)}
+.account small{margin-top:5px;font-size:12px}
+.account .button{width:100%;margin-top:24px;font-size:15px}
+.user-menu{display:flex;align-items:center;gap:15px;font-size:14px}
+.user-menu strong{max-width:160px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:980px){
+  .site-header{flex-wrap:wrap;gap:10px;height:auto;padding-block:14px}
+  .site-header nav{flex-wrap:wrap;gap:12px 20px;height:auto}
+  .site-header nav a{height:36px}
+  .account{margin:0 auto;padding:22px}
+}

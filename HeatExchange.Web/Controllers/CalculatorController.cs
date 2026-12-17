@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HeatExchange.Web.Controllers;
 
+[Microsoft.AspNetCore.Authorization.Authorize]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class CalculatorController(HeatExchangeCalculator calculator, CalculationRepository repository) : Controller
 {
     [HttpGet("/")]
@@ -43,7 +45,7 @@ public sealed class CalculatorController(HeatExchangeCalculator calculator, Calc
             var item = await repository.SaveAsync(name!, input, result, ct);
             return RedirectToAction(nameof(Index), new { load = item.Id, saved = true });
         }
-        catch (IOException)
+        catch (Microsoft.EntityFrameworkCore.DbUpdateException)
         {
             ModelState.AddModelError("", "Не удалось сохранить расчёт. Проверьте доступ к папке App_Data.");
             page.Result = result;
@@ -84,3 +86,4 @@ public sealed class CalculatorController(HeatExchangeCalculator calculator, Calc
         return File(Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray(), "text/csv; charset=utf-8", "В-3_Шарапов_Демьян_С_НМТ-343901.csv");
     }
 }
+

@@ -11,13 +11,20 @@
 <body>
     <header class="site-header">
         <a class="brand" asp-controller="Calculator" asp-action="Index"><span class="brand-mark" aria-hidden="true">↕</span>Теплообмен<span class="variant-badge">Вариант 3</span></a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
         <nav aria-label="Основная навигация">
             <a class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" asp-controller="Calculator" asp-action="Index">Расчёт</a>
             <a class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Saved" ? "active" : "")" asp-controller="Calculator" asp-action="Saved">Сохранённые варианты</a>
+            <form method="post" asp-controller="Account" asp-action="Logout" class="user-menu">
+                <strong>@User.Identity.Name</strong><button class="button secondary">Выйти</button>
+            </form>
         </nav>
+        }
     </header>
     <main class="page-shell">@RenderBody()</main>
     <footer class="site-footer"><span>Моделирование процессов и систем в металлургии</span><span>Шарапов Д. С. · НМТ-343901</span></footer>
     <script src="~/js/site.js" asp-append-version="true" defer></script>
 </body>
 </html>
+

@@ -1,0 +1,27 @@
+@model AccountForm
+@{
+    var signup = ViewContext.RouteData.Values["action"]?.ToString() == "Register";
+    ViewData["Title"] = signup ? "Регистрация" : "Вход";
+}
+<section class="account input-panel">
+    <p class="eyebrow">Расчёт теплообмена</p>
+    <h1>@(signup ? "Создание аккаунта" : "Вход в приложение")</h1>
+    <p>@(signup ? "У каждого пользователя свой список расчётов." : "Войдите, чтобы рассчитать температуры и открыть свои сохранённые варианты.")</p>
+    <form method="post" asp-action="@(signup ? "Register" : "Login")">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label asp-for="Login">Логин</label>
+        <input asp-for="Login" required minlength="3" maxlength="32" autocomplete="username" autofocus />
+        @if (signup) { <small>От 3 до 32 символов. Можно использовать буквы, цифры, точку, дефис и знак подчёркивания.</small> }
+        <label asp-for="Password">Пароль</label>
+        <input type="password" name="Password" id="Password" required minlength="8" maxlength="128" autocomplete="@(signup ? "new-password" : "current-password")" />
+        @if (signup)
+        {
+            <small>Минимум 8 символов. Используйте разные символы.</small>
+            <label asp-for="Confirmation">Повторите пароль</label>
+            <input type="password" name="Confirmation" id="Confirmation" required maxlength="128" autocomplete="new-password" />
+        }
+        <button class="button primary" type="submit">@(signup ? "Зарегистрироваться" : "Войти")</button>
+    </form>
+    @if (signup) { <p>Уже есть аккаунт? <a asp-action="Login">Войти</a></p> }
+    else { <p>Первый запуск? <a asp-action="Register">Создать аккаунт</a></p> }
+</section>

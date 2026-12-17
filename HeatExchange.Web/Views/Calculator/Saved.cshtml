@@ -1,7 +1,7 @@
 @model IReadOnlyList<SavedCalculation>
 @{ ViewData["Title"] = "Сохранённые варианты"; }
-<div class="page-intro"><p class="eyebrow">Варианты расчёта</p><h1>Сохранённые расчёты</h1><p>Исходные данные и результаты сохраняются на этом компьютере и доступны после перезапуска приложения.</p></div>
-<div class="saved-toolbar"><span>@Model.Count вариантов</span><a class="button primary" asp-action="Index">Новый расчёт <span aria-hidden="true">+</span></a></div>
+<div class="page-intro"><p class="eyebrow">Варианты расчёта</p><h1>Сохранённые расчёты</h1><p>Здесь показаны только ваши варианты. Исходные данные и результаты хранятся в локальной базе SQLite.</p></div>
+<div class="saved-toolbar"><span>Всего вариантов — @Model.Count</span><a class="button primary" asp-action="Index">Новый расчёт <span aria-hidden="true">+</span></a></div>
 @if (Model.Count == 0)
 {
     <section class="empty-state"><div class="empty-icon" aria-hidden="true">↕</div><h2>Сохранённых расчётов пока нет</h2><p>Выполните расчёт, задайте название и нажмите «Сохранить вариант».</p><a class="button secondary" asp-action="Index">Открыть калькулятор</a></section>
@@ -15,3 +15,4 @@ else
         }
     </tbody></table></div></div>
 }
+
